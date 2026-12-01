@@ -1,6 +1,6 @@
 # Manual de Instalación - Dragon's First Flight
 
-Guía técnica para clonar, configurar, compilar, probar y desplegar **Dragon's First Flight** en Android y Desktop JVM.
+Guía técnica para clonar, configurar, compilar, probar y desplegar **Dragon's First Flight** en Android y Desktop JVM, así como documentar los requisitos y la validación realizada para iOS.
 
 **Equipo:** Red Crow  
 **Curso:** BISOFT-38 · Proyecto de Ingeniería del Software 4 · SCV0  
@@ -9,13 +9,13 @@ Guía técnica para clonar, configurar, compilar, probar y desplegar **Dragon's 
 
 ## 1. Propósito y alcance
 
-Este manual describe cómo obtener el código, preparar el entorno, compilar Android y Desktop JVM, ejecutar pruebas y generar artefactos distribuibles. El proyecto utiliza Kotlin Multiplatform y KorGE.
+Este manual describe cómo obtener el código, preparar el entorno, compilar Android y Desktop JVM, ejecutar pruebas y generar artefactos distribuibles. También documenta los requisitos de iOS y la revisión realizada en un entorno compatible con apoyo del profesor encargado. El proyecto utiliza Kotlin Multiplatform y KorGE.
 
 | Plataforma | Estado | Distribución |
 |---|---|---|
 | Android | Compilado, instalado y validado | APK firmado en GitHub Releases |
 | Desktop JVM | Compilado y ejecutado | Distribución nativa según el sistema operativo |
-| iOS | Fuera del alcance | El módulo `iosApp` proviene de la plantilla y no ejecuta el juego |
+| iOS | Implementado y revisado con apoyo del profesor encargado | Requiere macOS y Xcode; no se distribuye como parte de la entrega |
 
 ## 2. Requisitos
 
@@ -25,6 +25,7 @@ Este manual describe cómo obtener el código, preparar el entorno, compilar And
 - JDK compatible con el wrapper; el daemon utiliza Java 21.
 - Conexión a Internet para la primera descarga de Gradle, dependencias y toolchains.
 - Memoria disponible para Gradle y el daemon de Kotlin.
+- Para iOS: un equipo con macOS, Xcode y las herramientas de desarrollo correspondientes.
 
 ### Versiones del proyecto
 
@@ -136,7 +137,15 @@ Ejecutar:
 .\gradlew.bat :desktopApp:run --console=plain --stacktrace
 ```
 
-### 5.5 Estilo
+### 5.5 iOS
+
+El proyecto incorpora compatibilidad con iOS mediante Kotlin Multiplatform. Para compilar y ejecutar esta versión se requiere un equipo con macOS, Xcode y las herramientas de desarrollo correspondientes.
+
+El equipo no contó con un entorno macOS propio para efectuar de manera independiente la compilación y las pruebas de esta plataforma. No obstante, el profesor encargado brindó apoyo durante la implementación y pudo revisar el funcionamiento de la versión de iOS en un entorno compatible.
+
+Por esta razón, iOS se documenta como una plataforma cuya compatibilidad fue revisada con apoyo académico, pero no se incluye un artefacto de distribución para iOS dentro de la entrega del equipo. Las plataformas principales de entrega son Android y Desktop JVM.
+
+### 5.6 Estilo
 
 ```powershell
 .\gradlew.bat ktlintCheck --console=plain --stacktrace
@@ -262,5 +271,6 @@ shared\build\dokka\html\index.html
 | Nombre e ícono | Verificados en el launcher de Android |
 | Funciones principales | Introducción, menú, gameplay, pausa, Endless, Shop, Inventory, música y efectos verificados |
 | Distribución | GitHub Releases |
+| iOS | Implementado y revisado en un entorno compatible con apoyo del profesor encargado; sin artefacto de distribución incluido |
 
-La versión entregada fue implementada, compilada y validada para Android y Desktop JVM. El repositorio conserva `iosApp` de la plantilla inicial, pero el videojuego no fue integrado ni validado para iOS; por tanto, no se declara soporte de despliegue para esa plataforma.
+La versión entregada fue implementada, compilada y validada directamente por el equipo para Android y Desktop JVM. El proyecto también incorpora compatibilidad con iOS mediante Kotlin Multiplatform. Debido a que el equipo no contó con un entorno macOS propio, el profesor encargado brindó apoyo durante la implementación y revisó el funcionamiento de la versión de iOS en un entorno compatible. No se incluye un artefacto de distribución para iOS dentro de la entrega.
