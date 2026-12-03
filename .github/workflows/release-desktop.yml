@@ -1,0 +1,89 @@
+name: Release desktop packages
+
+on:
+  release:
+    types:
+      - published
+
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and upload to
+        required: true
+        default: v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Package ${{ matrix.format }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            task: packageMsi
+            format: msi
+            suffix: windows
+          - os: macos-latest
+            task: packageDmg
+            format: dmg
+            suffix: macos-arm64
+          - os: ubuntu-latest
+            task: packageDeb
+            format: deb
+            suffix: linux-amd64
+
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK 37 when missing
+        shell: bash
+        run: |
+          if [ ! -d "${ANDROID_SDK_ROOT}/platforms/android-37" ]; then
+            android sdk install --canary platforms/android-37
+          else
+            echo "Android SDK platform 37 is already installed."
+          fi
+
+      - name: Install Debian packaging tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y fakeroot
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build ${{ matrix.format }} package
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew :desktopApp:${{ matrix.task }} --console=plain --stacktrace
+
+      - name: Upload package to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          package=$(find desktopApp/build/compose/binaries/main/${{ matrix.format }} -name "*.${{ matrix.format }}" | head -n 1)
+          asset="DragonsFirstFlight-${TAG}-${{ matrix.suffix }}.${{ matrix.format }}"
+          cp "$package" "$asset"
+          gh release upload "$TAG" "$asset" --clobber

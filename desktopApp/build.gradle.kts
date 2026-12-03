@@ -91,9 +91,38 @@ compose.desktop {
                 TargetFormat.Msi,
                 TargetFormat.Deb,
             )
+            modules(
+                "java.instrument",
+                "java.management",
+                "java.scripting",
+                "java.sql",
+                "jdk.jfr",
+                "jdk.unsupported",
+                "jdk.unsupported.desktop",
+            )
 
-            packageName = "com.redcrow.dragonsfirstflight"
+            packageName = "DragonsFirstFlight"
             packageVersion = "1.0.0"
+            description = "Dragon's First Flight"
+            vendor = "Red Crow"
+
+            macOS {
+                bundleID = "com.redcrow.dragonsfirstflight"
+                iconFile.set(project.file("icons/icon.icns"))
+            }
+            windows {
+                iconFile.set(project.file("icons/icon.ico"))
+                shortcut = true
+                menu = true
+                menuGroup = "Red Crow"
+                upgradeUuid = "8b5d8865-889a-474b-97cf-39e17eee87bc"
+            }
+            linux {
+                iconFile.set(project.file("icons/icon.png"))
+                packageName = "dragonsfirstflight"
+                shortcut = true
+                menuGroup = "Game"
+            }
         }
     }
 }
